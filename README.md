@@ -12,8 +12,22 @@ portfolio/
 ├── img/                                    fotos e prints dos projetos
 ├── docs/curriculo-eduardo-celeghini.pdf    currículo (botão "Baixar currículo")
 ├── docs/catalogo-doce-prosa.pdf            catálogo do Doce Prosa Empório
+├── banners/                                capa do LinkedIn e imagem de compartilhamento
+│   ├── banner.html                         design dos dois banners (edite aqui)
+│   └── gerar-banners.ps1                   gera os PNGs a partir do banner.html
 └── squarespace-colar-no-code-block.html    versão antiga para Squarespace (desatualizada)
 ```
+
+## Banners
+
+Edite textos e cores em `banners/banner.html` (abra no navegador: `#li` = LinkedIn, `#og` = compartilhamento).
+Depois, no terminal do VS Code:
+
+```
+powershell -ExecutionPolicy Bypass -File banners\gerar-banners.ps1
+```
+
+Isso gera `banner-linkedin.png` (1584×396), `banner-compartilhamento.png` (1200×630) e atualiza `img/og-image.png`.
 
 ## Como ver o site
 

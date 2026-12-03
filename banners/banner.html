@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+  :root{--bg:#0e1013;--accent:#4fd1a5;--accent2:#3aa8f0;--text:#e9edf1;--muted:#9aa4ae}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);overflow:hidden}
+  body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--text)}
+  .b{position:relative;overflow:hidden;background:
+      radial-gradient(900px 500px at 85% 20%,rgba(58,168,240,.22),transparent 60%),
+      radial-gradient(700px 500px at 10% 110%,rgba(79,209,165,.20),transparent 60%),var(--bg)}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(90deg,transparent,#000 40%,#000)}
+  .code{position:absolute;font-family:Consolas,monospace;color:rgba(79,209,165,.16);white-space:pre;line-height:1.5}
+  .tag{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:600;letter-spacing:.02em}
+  .tag i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(79,209,165,.18)}
+  h1{font-weight:800;letter-spacing:-.03em;line-height:1.05}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:999px;color:#cfd6dc;font-weight:500}
+  .url{font-family:Consolas,monospace;color:var(--text)}
+  .url b{color:var(--accent)}
+  .photo{position:absolute;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(79,209,165,.08)}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+
+  /* LinkedIn 1584x396 — foto de perfil cobre o canto inferior esquerdo, conteúdo à direita */
+  #li{width:1584px;height:396px}
+  #li .content{position:absolute;left:520px;top:62px;width:980px}
+  #li .tag{font-size:20px}
+  #li h1{font-size:58px;margin:14px 0 18px}
+  #li .chips{margin-bottom:22px}
+  #li .chip{font-size:17px;padding:6px 16px}
+  #li .url{font-size:22px}
+  #li .code{left:40px;top:34px;font-size:15px}
+
+  /* Open Graph 1200x630 */
+  #og{width:1200px;height:630px}
+  #og .content{position:absolute;left:72px;top:92px;width:660px}
+  #og .tag{font-size:22px}
+  #og h1{font-size:64px;margin:18px 0 22px}
+  #og .chips{margin-bottom:34px}
+  #og .chip{font-size:19px;padding:7px 18px}
+  #og .url{font-size:26px}
+  #og .photo{right:72px;top:80px;width:350px;height:470px}
+  #og .code{right:40px;bottom:20px;font-size:14px;color:rgba(58,168,240,.12)}
+</style></head>
+<body>
+<div id="li" class="b">
+  <div class="grid"></div>
+  <div class="code">const eduardo = {
+  foco: "sites que vendem",
+  stack: ["React", "Supabase", "Vercel"],
+  extra: ["marketing", "design"],
+};</div>
+  <div class="content">
+    <div class="tag"><i></i>Desenvolvedor web com visão de marketing</div>
+    <h1>Crio sites e sistemas que<br>ajudam negócios a <span>vender.</span></h1>
+    <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">Design</span><span class="chip">Marketing digital</span></div>
+    <div class="url"><b>→</b> eduardoceleghini.com.br</div>
+  </div>
+</div>
+
+<div id="og" class="b">
+  <div class="grid"></div>
+  <div class="code">&lt;site objetivo="vender" /&gt;</div>
+  <div class="content">
+    <div class="tag"><i></i>Eduardo Celeghini</div>
+    <h1>Sites e sistemas que ajudam negócios a <span>vender.</span></h1>
+    <div class="chips"><span class="chip">Desenvolvimento web</span><span class="chip">Design</span><span class="chip">Marketing</span></div>
+    <div class="url"><b>→</b> eduardoceleghini.com.br</div>
+  </div>
+  <div class="photo"><img src="../img/eduardo-hero.jpg" alt=""></div>
+</div>
+<script>
+  var t=location.hash.slice(1)||'li';
+  document.getElementById(t==='li'?'og':'li').style.display='none';
+</script>
+</body></html>
