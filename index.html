@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eduardo Celeghini — Marketing, Design e Desenvolvimento Web</title>
+<meta name="description" content="Portfólio de Eduardo Carvalho Celeghini Barbosa — marketing, design e desenvolvimento web.">
+<style>
+  :root{
+    --bg:#0e1013; --bg2:#15181d; --card:#1a1e24; --line:#2a2f37;
+    --text:#e8eaed; --muted:#9aa1ab; --accent:#4fd1a5; --accent2:#3aa8f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(14,16,19,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem;color:var(--muted)}
+  nav ul a:hover{color:var(--text)}
+
+  header{padding:110px 0 90px}
+  .tag{display:inline-block;font-size:.85rem;color:var(--accent);border:1px solid rgba(79,209,165,.35);padding:4px 12px;border-radius:999px;margin-bottom:22px}
+  h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.1;font-weight:800;margin-bottom:20px}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{font-size:1.15rem;color:var(--muted);max-width:620px;margin-bottom:34px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;transition:.2s}
+  .btn.primary{background:var(--accent);color:#0b0d10}
+  .btn.primary:hover{filter:brightness(1.1)}
+  .btn.ghost{border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--muted)}
+
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:10px}
+  h2{font-size:2rem;margin-bottom:36px}
+
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .stat b{display:block;font-size:1.8rem;color:var(--text)}
+  .stat small{color:var(--muted)}
+
+  .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:.25s}
+  .proj:hover{transform:translateY(-4px);border-color:rgba(79,209,165,.5)}
+  .proj .thumb{display:block;margin:-26px -26px 20px;height:200px;overflow:hidden;border-radius:16px 16px 0 0;border-bottom:1px solid var(--line)}
+  .proj .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+  .proj:hover .thumb img{transform:scale(1.04)}
+  .proj .kind{font-size:.78rem;color:var(--accent2);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .proj h3{font-size:1.25rem;margin-bottom:10px}
+  .proj p{color:var(--muted);font-size:.95rem;flex:1;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+  .proj .link{margin-top:16px;font-size:.9rem;color:var(--accent);font-weight:600}
+  .proj .link:hover{text-decoration:underline}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .skillbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .skillbox h4{margin-bottom:14px;font-size:1rem}
+
+  .timeline{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .timeline h3{font-size:1.1rem;margin-bottom:20px;color:var(--muted);font-weight:600}
+  .item{position:relative;padding:0 0 26px 24px;border-left:2px solid var(--line)}
+  .item:last-child{padding-bottom:0}
+  .item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .item .when{font-size:.8rem;color:var(--accent)}
+  .item b{display:block;margin:2px 0}
+  .item span{color:var(--muted);font-size:.92rem}
+
+  .contact{text-align:center}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+  .contact .btns{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+  @media (max-width:760px){
+    nav ul{display:none}
+    .about,.timeline{grid-template-columns:1fr}
+    header{padding:70px 0 60px}
+  }
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.hero-photo{position:relative}
+.hero-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--accent);border-radius:24px;opacity:.5}
+.hero-photo img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.grad-photo{margin:0 0 28px}
+.grad-photo img{display:block;width:100%;height:240px;object-fit:cover;object-position:center 20%;border-radius:14px;border:1px solid var(--line)}
+.grad-photo figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero-photo{max-width:340px}}
+.shots{display:flex;gap:8px;margin-top:16px}
+.shots a{flex:1;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--line);transition:.2s}
+.shots a:hover{border-color:var(--accent)}
+.shots img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+</style>
+<style>
+  .proj .role{font-size:.88rem;color:var(--text);margin:-6px 0 16px}
+  .proj .role b{color:var(--accent);font-weight:600}
+  .subhead{margin-top:64px;font-size:1.4rem}
+  .skills.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .small{font-size:.88rem;color:var(--muted);margin-top:14px}
+  .small a:hover{color:var(--text)}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:900px;margin:0 auto;text-align:left}
+  .ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .ccard h3{font-size:1.2rem;margin-bottom:8px}
+  .contact .ccard p{margin:0 0 20px;max-width:none}
+  .contact .ccard .btns{justify-content:flex-start}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">eduardo<span>.dev</span></a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero-grid">
+  <div class="hero-text">
+    <div class="tag">● Desenvolvedor web com visão de marketing</div>
+    <h1>Olá, sou o Eduardo.<br><span class="grad">Crio sites e sistemas que ajudam negócios a vender.</span></h1>
+    <p>Programo do banco de dados à interface e penso como quem vende: catálogo, pedido pelo WhatsApp, painel para o dono e redes sociais. Formado em Análise e Desenvolvimento de Sistemas e em Big Data e Inteligência Analítica, cursando Ciência da Computação.</p>
+    <div class="btns">
+      <a href="#projetos" class="btn primary">Ver projetos</a>
+      <a href="docs/curriculo-eduardo-celeghini.pdf" download class="btn ghost">Baixar currículo</a>
+    </div>
+  </div>
+  <div class="hero-photo"><img src="img/eduardo-hero.jpg" alt="Foto de Eduardo Celeghini" style="object-position:center 20%"></div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">Sobre mim</div>
+      <h2>Código que entende o negócio</h2>
+      <p>Comecei em T.I. e Marketing no Colégio Externato, cuidando ao mesmo tempo da tecnologia e da comunicação da escola. Foi ali que aprendi que um sistema só vale se ajudar alguém a vender, atender ou decidir melhor.</p>
+      <p>Hoje desenvolvo lojas online, sistemas de gestão e apps para pequenos negócios, de academias a lojas de materiais de construção. Quando o cliente precisa, também cuido da marca, do catálogo e das redes sociais.</p>
+      <p>Sou monitor acadêmico na UNIFEOB desde 2021, o que me deu comunicação clara e didática para explicar tecnologia a quem não é da área.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2</b><small>graduações concluídas</small></div>
+      <div class="stat"><b>+1</b><small>bacharelado em andamento</small></div>
+      <div class="stat"><b>5</b><small>negócios atendidos</small></div>
+      <div class="stat"><b>2021</b><small>monitor acadêmico desde</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="eyebrow">Portfólio</div>
+    <h2>Projetos em destaque</h2>
+    <div class="projects">
+
+      <article class="proj">
+        <a class="thumb" href="https://usecaminare.com.br/" target="_blank" rel="noopener"><img src="img/caminare-loja.jpg" alt="Loja online Caminare" loading="lazy"></a>
+        <div class="kind">Loja online · Cliente</div>
+        <h3>USECAMINARE</h3>
+        <p>Loja online de calçados sob encomenda, com catálogo, sacola de compras e pedido pelo WhatsApp, e painel administrativo para o dono cadastrar produtos e acompanhar pedidos.</p>
+        <div class="role"><b>Meu papel:</b> loja, painel administrativo, banco de dados e publicação.</div>
+        <div class="chips"><span class="chip">HTML/CSS/JS</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div>
+        <a class="link" href="https://usecaminare.com.br/" target="_blank" rel="noopener">Ver site →</a>
+      </article>
+
+      <article class="proj">
+        <a class="thumb" href="https://www.comercialpancotti.com.br/" target="_blank" rel="noopener"><img src="img/pancotti-site.jpg" alt="Site da Comercial Pancotti" loading="lazy"></a>
+        <div class="kind">Sistema web · Cliente</div>
+        <h3>Comercial Pancotti</h3>
+        <p>Site de materiais para construção com catálogo por departamentos, busca de produtos e lista de orçamento enviada à loja, além de área do lojista.</p>
+        <div class="role"><b>Meu papel:</b> site, painel da loja, banco de dados, versionamento e publicação.</div>
+        <div class="chips"><span class="chip">Supabase</span><span class="chip">GitHub</span><span class="chip">Vercel</span></div>
+        <a class="link" href="https://www.comercialpancotti.com.br/" target="_blank" rel="noopener">Ver site →</a>
+      </article>
+
+      <article class="proj">
+        <a class="thumb" href="img/legacy-gym.jpg" target="_blank" rel="noopener"><img src="img/legacy-gym.jpg" alt="Tela de entrada do sistema Legacy Gym" loading="lazy"></a>
+        <div class="kind">Sistema de gestão · Cliente</div>
+        <h3>Legacy Gym</h3>
+        <p>Sistema para academia com duas unidades: check-in, agenda de aulas, treinos com cronômetro, recepção, catraca por QR code, cobrança recorrente e lembretes pelo WhatsApp.</p>
+        <div class="role"><b>Meu papel:</b> sistema completo, do banco de dados às telas de aluno, professor e recepção, com as integrações de cobrança e WhatsApp.</div>
+        <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">Asaas</span></div>
+      </article>
+
+      <article class="proj">
+        <a class="thumb" href="https://www.personalizabelladalaqua.com.br/" target="_blank" rel="noopener"><img src="img/izabella-dalaqua.jpg" alt="Site e app da personal Izabella Dalaqua" loading="lazy"></a>
+        <div class="kind">Site e app · Cliente</div>
+        <h3>Izabella Dalaqua</h3>
+        <p>Site da personal trainer e app de acompanhamento dos alunos: refeições por foto, água, sono, metas, pagamentos e gráficos de evolução.</p>
+        <div class="role"><b>Meu papel:</b> site, app do aluno e painel da personal.</div>
+        <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span></div>
+        <a class="link" href="https://www.personalizabelladalaqua.com.br/" target="_blank" rel="noopener">Ver site →</a>
+      </article>
+
+    </div>
+
+    <h2 class="subhead">Marca e marketing</h2>
+    <div class="projects">
+      <article class="proj">
+        <a class="thumb" href="docs/catalogo-doce-prosa.pdf" target="_blank" rel="noopener"><img src="img/doce-prosa-catalogo.jpg" alt="Capa do catálogo Doce Prosa Empório" loading="lazy" style="object-position:center 12%"></a>
+        <div class="kind">Marca, catálogo e e-commerce · Cliente</div>
+        <h3>Doce Prosa Empório</h3>
+        <p>Negócio de doces mineiros e queijos estruturado do zero: nome, identidade visual e catálogo com 94 produtos em 7 categorias, e-commerce, loja no Mercado Livre e Instagram com posts e stories agendados.</p>
+        <div class="role"><b>Meu papel:</b> nome, identidade visual, catálogo, lojas online e redes sociais.</div>
+        <div class="chips"><span class="chip">Naming</span><span class="chip">Identidade visual</span><span class="chip">Meta Business Suite</span><span class="chip">Mercado Livre</span></div>
+        <a class="link" href="docs/catalogo-doce-prosa.pdf" target="_blank" rel="noopener">Ver catálogo →</a>
+      </article>
+    </div>
+
+    <h2 class="subhead">Outros projetos</h2>
+    <div class="projects">
+      <article class="proj">
+        <a class="thumb" href="https://produtunifeob.lovable.app/" target="_blank" rel="noopener"><img src="img/unifeob-trocas.jpg" alt="Sistema de controle de trocas de produtos da UNIFEOB" loading="lazy"></a>
+        <div class="kind">Sistema interno · UNIFEOB</div>
+        <h3>UNIFEOB Trocas</h3>
+        <p>Controle da troca de produtos de limpeza em cada prédio: prazo da próxima troca, alertas de estoque mínimo, lista de compras, medição semanal e histórico.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">Supabase</span></div>
+        <a class="link" href="https://produtunifeob.lovable.app/" target="_blank" rel="noopener">Ver sistema →</a>
+      </article>
+      <article class="proj">
+        <a class="thumb" href="https://achados-e-encontros.lovable.app/" target="_blank" rel="noopener"><img src="img/achados-e-perdidos.jpg" alt="Página inicial do sistema Achados e Perdidos" loading="lazy"></a>
+        <div class="kind">Web app · Escola</div>
+        <h3>Achados e Perdidos</h3>
+        <p>Quem encontra um objeto cadastra em menos de um minuto; quem perdeu busca por nome ou categoria e retira na secretaria com um responsável.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">UX</span></div>
+        <a class="link" href="https://achados-e-encontros.lovable.app/" target="_blank" rel="noopener">Ver sistema →</a>
+      </article>
+      <article class="proj">
+        <a class="thumb" href="img/malibu.jpg" target="_blank" rel="noopener"><img src="img/malibu.jpg" alt="Painel da equipe e app do aluno Malibu" loading="lazy"></a>
+        <div class="kind">Protótipo · Academia</div>
+        <h3>Malibu</h3>
+        <p>App para rede de academias com acessos de aluno, professor e administrador: treino do dia, frequência, evolução física, agenda de aulas, carteirinha digital e painel da equipe.</p>
+        <div class="chips"><span class="chip">HTML/CSS/JS</span><span class="chip">UX/UI</span></div>
+        <div class="shots"><a href="img/malibu-aluno.jpg" target="_blank" rel="noopener" title="App do aluno"><img src="img/malibu-aluno.jpg" alt="App do aluno" loading="lazy"></a><a href="img/malibu-professor.jpg" target="_blank" rel="noopener" title="Painel do professor"><img src="img/malibu-professor.jpg" alt="Painel do professor" loading="lazy"></a><a href="img/malibu-admin.jpg" target="_blank" rel="noopener" title="Painel do administrador"><img src="img/malibu-admin.jpg" alt="Painel do administrador" loading="lazy"></a><a href="img/malibu-login.jpg" target="_blank" rel="noopener" title="Tela de entrada"><img src="img/malibu-login.jpg" alt="Tela de entrada" loading="lazy"></a></div>
+      </article>
+      <article class="proj">
+        <div class="kind">API REST · Projeto acadêmico</div>
+        <h3>Gestão de Energia Solar</h3>
+        <p>API para empresas de energia solar: clientes, consumo, propostas comerciais, negociação e homologação na concessionária.</p>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">TypeScript</span><span class="chip">PostgreSQL</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap">
+    <div class="eyebrow">Competências</div>
+    <h2>Habilidades</h2>
+    <div class="skills two">
+      <div class="skillbox"><h4>Uso no dia a dia</h4><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Supabase</span><span class="chip">Git/GitHub</span><span class="chip">Vercel</span><span class="chip">Photoshop</span><span class="chip">CorelDRAW</span><span class="chip">Meta Business Suite</span><span class="chip">Mercado Livre</span><span class="chip">Excel avançado</span></div></div>
+      <div class="skillbox"><h4>Já trabalhei com</h4><div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">PostgreSQL</span><span class="chip">Python</span><span class="chip">PHP</span><span class="chip">Java</span><span class="chip">MySQL</span><span class="chip">Angular</span><span class="chip">Flutter</span><span class="chip">Figma</span><span class="chip">Edição de vídeo</span><span class="chip">Linux</span></div></div>
+    </div>
+    <p class="small">Inglês intermediário.</p>
+  </div>
+</section>
+
+<section id="trajetoria">
+  <div class="wrap">
+    <div class="eyebrow">Trajetória</div>
+    <h2>Formação e experiência</h2>
+    <div class="timeline">
+      <div>
+        <h3>Formação</h3>
+        <figure class="grad-photo"><img src="img/eduardo-formatura.jpg" alt="Eduardo na formatura da UNIFEOB" loading="lazy"><figcaption>Formatura na UNIFEOB</figcaption></figure>
+        <div class="item"><div class="when">2025 — em andamento</div><b>Bacharelado em Ciência da Computação</b><span>UNIFEOB</span></div>
+        <div class="item"><div class="when">2022 — 2025</div><b>Tecnologia em Big Data e Inteligência Analítica</b><span>UNIFEOB</span></div>
+        <div class="item"><div class="when">2019 — 2021</div><b>Tecnologia em Análise e Desenvolvimento de Sistemas</b><span>UNIFEOB</span></div>
+      </div>
+      <div>
+        <h3>Experiência</h3>
+        <div class="item"><div class="when">08/2021 — atual</div><b>Monitor Acadêmico</b><span>UNIFEOB · apoio aos alunos com comunicação clara e didática</span></div>
+        <div class="item"><div class="when">05/2021 — 07/2023</div><b>Auxiliar de Escritório — T.I. e Marketing</b><span>Colégio Externato</span></div>
+        <div class="item"><div class="when">10/2019 — 02/2020</div><b>Monitor Acadêmico</b><span>UNIFEOB</span></div>
+        <div class="item"><div class="when">2012 — 2018</div><b>Atendimento ao público</b><span>Bares e restaurantes, em ambientes de alto movimento</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contato</div>
+    <h2>Vamos conversar?</h2>
+    <div class="contact-grid">
+      <div class="ccard">
+        <h3>Para o seu negócio</h3>
+        <p>Site, loja online, sistema ou redes sociais. Me conte o que você precisa e eu mando um orçamento.</p>
+        <div class="btns"><a href="https://wa.me/5519996279257?text=Ol%C3%A1%20Eduardo%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="btn primary">Pedir orçamento no WhatsApp</a></div>
+        <div class="small">(19) 99627-9257</div>
+      </div>
+      <div class="ccard">
+        <h3>Para empresas e vagas</h3>
+        <p>Procura alguém que programe e entenda de negócio? Veja meu currículo e meu código.</p>
+        <div class="btns">
+          <a href="docs/curriculo-eduardo-celeghini.pdf" download class="btn primary">Baixar currículo (PDF)</a>
+          <a href="https://github.com/DudisYT02" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
+        </div>
+        <div class="small"><a href="mailto:educeleghini@gmail.com">educeleghini@gmail.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Eduardo Carvalho Celeghini Barbosa</footer>
+
+</body>
+</html>
